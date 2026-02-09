@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine's Day</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #ffd6e0;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .container {
+      display: flex;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 1100px;
+      width: 100%;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 2;
+    }
+
+    .left {
+      background-color: #ffd6e0;
+      padding: 25px;
+      border-radius: 12px;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .right {
+      margin-left: 20px;
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .right img {
+      max-width: 100%;
+      max-height: 500px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    /* Main heart (source) */
+    .heart-source {
+      font-size: 36px;
+      margin: 10px 0 15px 0;
+      position: relative;
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    /* Thrown hearts */
+    .thrown-heart {
+      position: absolute;
+      font-size: 16px;
+      opacity: 0;
+      animation: fly 5s linear forwards;
+      pointer-events: none;
+    }
+
+    /* Heart flying animation */
+    @keyframes fly {
+      0% {
+        transform: translate(0, 0) scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--x), var(--y)) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .right {
+        margin-left: 0;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="left">
+      <h1>Happy Valentine's Day</h1>
+      <h2>Mani ❤️ Senthamilselvi</h2>
+
+      <p>
+        Six beautiful years of marriage, filled with love, laughter, and precious
+        memories, made even more meaningful by our beloved daughter Jashwitha.
+        Happy Valentine’s Day, Senthamilselvi — my forever love.
+      </p>
+
+      <!-- Heart source -->
+      <div class="heart-source" id="heartSource">❤️</div>
+
+      <p>Love always,<br><strong>Mani ❤️</strong></p>
+    </div>
+
+    <div class="right">
+      <img src="Father And Daughter Love Images.jpg" alt="Family Illustration">
+    </div>
+
+  </div>
+
+  <script>
+    const source = document.getElementById("heartSource");
+    const container = document.body;
+
+    function throwHeart() {
+      const heart = document.createElement("div");
+      heart.className = "thrown-heart";
+      heart.innerText = ["💖", "💗", "💘", "❤️"][Math.floor(Math.random() * 4)];
+
+      const rect = source.getBoundingClientRect();
+      heart.style.left = rect.left + rect.width / 2 + "px";
+      heart.style.top = rect.top + rect.height / 2 + "px";
+
+      // Direction bias: mostly towards photo (right side)
+      const x = Math.random() * 600 + 200;   // right-heavy
+      const y = (Math.random() * 400) - 200; // up & down
+
+      heart.style.setProperty("--x", x + "px");
+      heart.style.setProperty("--y", y + "px");
+
+      container.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    // Throw hearts continuously
+    setInterval(throwHeart, 400);
+  </script>
+
+</body>
+</html>
